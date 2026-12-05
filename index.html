@@ -313,32 +313,78 @@ document.getElementById('request').onsubmit=e=>{e.preventDefault();const msg='س
 // Welcome overlay and color-cycle interaction
 (()=>{const screen=document.getElementById('welcomeScreen');const enter=document.getElementById('welcomeEnter');if(!screen||!enter)return;const close=()=>{screen.classList.add('is-hidden');document.body.style.overflow='';};document.body.style.overflow='hidden';enter.addEventListener('click',close);screen.addEventListener('click',e=>{if(e.target===screen)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!screen.classList.contains('is-hidden'))close()});})();
 
-/* Rasa music player: licensed user-provided track */
+/* Rasa original upbeat instrumental: Web Audio synth, no external audio file */
 (()=>{
   const toggle=document.getElementById('musicToggle');
   const label=document.getElementById('musicLabel');
   const enter=document.getElementById('welcomeEnter');
   if(!toggle||!label)return;
-  const audio=new Audio('assets/batel.mp3');
-  audio.loop=true;
-  audio.preload='auto';
-  audio.volume=.42;
-  let playing=false;
-  async function start(){
-    try{
-      await audio.play();
-      playing=true;
-      toggle.setAttribute('aria-pressed','true');
-      label.textContent='♫ باتل: روشن';
-    }catch(e){
-      label.textContent='برای پخش دوباره لمس کنید';
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  let ctx=null, master=null, timer=null, playing=false, step=0, nextTime=0;
+  const bpm=116, beat=60/bpm, eighth=beat/2;
+  const melody=[
+    [76,0],[79,1],[83,2],[79,3],[81,4],[83,5],[79,6],[76,7],
+    [74,8],[78,9],[81,10],[78,11],[79,12],[81,13],[78,14],[74,15],
+    [72,16],[76,17],[79,18],[76,19],[78,20],[79,21],[76,22],[72,23],
+    [74,24],[78,25],[81,26],[78,27],[83,28],[81,29],[79,30],[76,31]
+  ];
+  const chords=[[60,64,67,71],[57,60,64,69],[53,57,60,64],[55,59,62,67]];
+  function tone(freq,when,duration,wave,volume,detune=0){
+    const osc=ctx.createOscillator(), gain=ctx.createGain();
+    osc.type=wave; osc.frequency.setValueAtTime(freq,when); osc.detune.setValueAtTime(detune,when);
+    gain.gain.setValueAtTime(.0001,when);
+    gain.gain.exponentialRampToValueAtTime(volume,when+.018);
+    gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
+    osc.connect(gain); gain.connect(master);
+    osc.start(when); osc.stop(when+duration+.03);
+  }
+  function noise(when,duration,volume,filterType,frequency){
+    const length=Math.ceil(ctx.sampleRate*duration), buffer=ctx.createBuffer(1,length,ctx.sampleRate), data=buffer.getChannelData(0);
+    for(let i=0;i<length;i++)data[i]=Math.random()*2-1;
+    const src=ctx.createBufferSource(), filter=ctx.createBiquadFilter(), gain=ctx.createGain();
+    src.buffer=buffer; filter.type=filterType; filter.frequency.value=frequency;
+    gain.gain.setValueAtTime(volume,when); gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
+    src.connect(filter); filter.connect(gain); gain.connect(master); src.start(when); src.stop(when+duration);
+  }
+  function schedule(t,n){
+    const bar=Math.floor(n/32), pos=n%32, chord=chords[bar%4];
+    if(pos===0){
+      chord.forEach((m,i)=>tone(440*Math.pow(2,(m-69)/12),t,beat*3.8,'sine',.018,i%2?5:-5));
+      tone(440*Math.pow(2,(chord[0]-24-69)/12),t,beat*1.7,'triangle',.055);
+    }
+    if(pos%4===0){
+      tone(440*Math.pow(2,(chord[0]-12-69)/12),t,beat*.72,'triangle',.07);
+      if(pos===4||pos===12||pos===20||pos===28)noise(t,.11,.022,'highpass',6500);
+    }
+    if(pos===8||pos===24)noise(t,.16,.045,'bandpass',1800);
+    if(pos%2===0)noise(t,.035,.009,'highpass',8500);
+    const note=melody[pos];
+    if(note)tone(440*Math.pow(2,(note[0]-69)/12),t,beat*.38,'triangle',.052);
+    if(pos%4===2)tone(440*Math.pow(2,(chord[2]+12-69)/12),t,beat*.24,'sine',.018);
+  }
+  function tick(){
+    while(nextTime<ctx.currentTime+.12){
+      schedule(nextTime,step);
+      nextTime+=eighth; step=(step+1)%128;
     }
   }
+  async function start(){
+    try{
+      if(!AudioCtx){label.textContent='مرورگر از پخش پشتیبانی نمی‌کند';return;}
+      if(!ctx){ctx=new AudioCtx();master=ctx.createGain();master.gain.value=.72;master.connect(ctx.destination);}
+      if(ctx.state==='suspended')await ctx.resume();
+      if(playing)return;
+      playing=true; step=0; nextTime=ctx.currentTime+.05; tick(); timer=setInterval(tick,25);
+      toggle.setAttribute('aria-pressed','true');
+      label.textContent='♫ موسیقی شاد رسا: روشن';
+    }catch(e){label.textContent='برای پخش دوباره لمس کنید';playing=false;}
+  }
   function stop(){
-    audio.pause();
-    playing=false;
-    toggle.setAttribute('aria-pressed','false');
+    if(timer){clearInterval(timer);timer=null;}
+    if(ctx&&master){master.gain.setTargetAtTime(.0001,ctx.currentTime,.04);}
+    playing=false; toggle.setAttribute('aria-pressed','false');
     label.textContent='♫ موسیقی: خاموش';
+    if(ctx&&master)setTimeout(()=>{if(!playing)master.gain.setTargetAtTime(.72,ctx.currentTime,.03);},180);
   }
   toggle.addEventListener('click',()=>playing?stop():start());
   if(enter)enter.addEventListener('click',()=>{if(!playing)start();});
