@@ -114,17 +114,58 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
   .hero,.action,.section,.service,.property,.stat,.brandicon{transition:none!important;animation:none!important;transform:none!important}
 }
 
+
+/* RASA 5-point floating orbit — 10 vivid colors, one shade per second */
+.orbit-section{position:relative;margin:18px 0 20px;padding:18px 12px 12px;border:1px solid #9bdfff66;border-radius:28px;overflow:hidden;background:linear-gradient(145deg,#07172ceF,#07101eeF 62%,#120c20f2);box-shadow:0 20px 55px #0009,inset 0 1px #fff3;isolation:isolate}
+.orbit-section:before{content:"";position:absolute;inset:-40%;z-index:-1;background:conic-gradient(from 0deg,transparent,#00d9ff22,#a64dff22,transparent,#20ffb522,transparent);animation:orbitGlow 10s steps(10,end) infinite}
+.orbit-heading{text-align:center;display:grid;gap:4px;position:relative;z-index:2}
+.orbit-kicker{font-size:9px;letter-spacing:3px;color:#9beaff;font-weight:800}
+.orbit-heading strong{font-size:17px;color:#f5fbff}
+.orbit-heading small{font-size:10px;color:#a8c6dc}
+.orbit-stage{height:320px;position:relative;max-width:440px;margin:6px auto 0;display:grid;place-items:center;touch-action:pan-y}
+.orbit-track{position:absolute;inset:0;animation:orbitSpin 25s linear infinite;transform-origin:50% 50%}
+.orbit-stage:focus-within .orbit-track,.orbit-stage:active .orbit-track,.orbit-stage.paused .orbit-track{animation-play-state:paused}
+.orbit-item{position:absolute;top:50%;left:50%;width:116px;height:76px;margin:-38px 0 0 -58px;padding:0;border:0;background:none;color:inherit;text-decoration:none;text-align:center;cursor:pointer;transform:rotate(calc(var(--i)*72deg)) translateY(-111px) rotate(calc(var(--i)*-72deg));}
+.orbit-card{height:100%;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid #9cecff99;border-radius:19px;background:linear-gradient(145deg,#173b58ee,#10172bee 70%,#291849ee);box-shadow:0 9px 22px #0009,inset 0 1px #fff6,0 0 18px #00d9ff33;backdrop-filter:blur(12px);animation:orbitCounter 25s linear infinite,orbitColor 10s steps(10,end) infinite;transition:transform .25s,box-shadow .25s}
+.orbit-card:active{transform:scale(1.09)}
+.orbit-icon{font-size:22px;line-height:1.2;color:#fff;text-shadow:0 0 13px #66eaff}
+.orbit-card strong{font-size:11px;color:#fff;font-weight:800}
+.orbit-card small{font-size:9px;color:#c2dff0}
+.orbit-core{position:absolute;z-index:2;width:112px;height:112px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid #b7edffcc;background:radial-gradient(circle at 30% 20%,#2d6d94,#102238 62%,#101324);box-shadow:0 0 0 7px #66dfff10,0 0 35px #00cfff66,inset 0 2px #fff7;animation:coreFloat 3.2s ease-in-out infinite,orbitColor 10s steps(10,end) infinite}
+.core-symbol{font-size:27px;font-weight:900;color:#fff;text-shadow:0 0 14px #9ff5ff}
+.orbit-core strong{font-size:10px;color:#e8faff}.orbit-core small{font-size:9px;color:#a8d7e9}
+.orbit-ring{position:absolute;z-index:0;width:230px;height:230px;border:1px solid #5deaff55;border-radius:50%;box-shadow:0 0 18px #00d9ff22,inset 0 0 18px #00d9ff16;pointer-events:none}
+.ring-two{width:280px;height:280px;border-style:dashed;border-color:#a66bff44;animation:ringTurn 35s linear infinite reverse}
+.orbit-hint{text-align:center;margin:0;color:#9dbbd0;font-size:9px}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+@keyframes orbitCounter{to{transform:rotate(-360deg)}}
+@keyframes orbitColor{0%{filter:hue-rotate(0deg)}10%{filter:hue-rotate(36deg)}20%{filter:hue-rotate(72deg)}30%{filter:hue-rotate(108deg)}40%{filter:hue-rotate(144deg)}50%{filter:hue-rotate(180deg)}60%{filter:hue-rotate(216deg)}70%{filter:hue-rotate(252deg)}80%{filter:hue-rotate(288deg)}90%{filter:hue-rotate(324deg)}100%{filter:hue-rotate(360deg)}}
+@keyframes orbitGlow{to{transform:rotate(360deg)}}
+@keyframes ringTurn{to{transform:rotate(360deg)}}
+@keyframes coreFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(max-width:390px){.orbit-stage{height:300px}.orbit-item{transform:rotate(calc(var(--i)*72deg)) translateY(-101px) rotate(calc(var(--i)*-72deg));width:108px;margin-left:-54px}.orbit-ring{width:210px;height:210px}.ring-two{width:255px;height:255px}}
+@media(prefers-reduced-motion:reduce){.orbit-track,.orbit-card,.orbit-core,.orbit-section:before,.orbit-ring{animation:none!important}}
+
 </style></head>
 <body><main class="wrap">
 <header class="topbar"><div class="brandmark"><span class="brandicon">✿</span><span>RASA&nbsp; CARD</span></div><div class="top-tag">کارت لوکس املاک</div></header>
 <section class="hero"><div class="cover" role="img" aria-label="نمای خانه مدرن"></div><div class="profile"><div class="logo">رسا</div><h1>املاک رسا</h1><div class="subtitle">همراه مطمئن معاملات ملکی در یزد</div><div class="trust"><span class="pulse"></span> همراه شما در خرید، فروش و اجاره ملک</div>
 <div class="stats"><div class="stat"><b id="views">۱</b><span>بازدید این دستگاه</span></div><div class="stat"><b>۳</b><span>خدمات اصلی</span></div><div class="stat"><b>۲۴/۷</b><span>ارتباط آنلاین</span></div></div></div></section>
-<div class="action-grid">
-<a class="action primary" href="tel:09922440413"><span class="ico">☎</span><span><strong>تماس مستقیم</strong><small>۰۹۹۲۲۴۴۰۴۱۳</small></span></a>
-<a class="action" href="https://wa.me/989922440413" target="_blank" rel="noopener"><span class="ico">◉</span><span><strong>گفت‌وگو در واتساپ</strong><small>ارسال پیام فوری</small></span></a>
-<a class="action" href="https://www.google.com/maps/dir/?api=1&destination=دفتر%20مهندسی%20ساختمان%20شماره%20117%2C%20Yazd%2C%20Felestin%2C%20V922%2B3H9&destination_place_id=ChIJ96t-GAAZpj8R7S-YzAzt97s&travelmode=driving" target="_blank" rel="noopener"><span class="ico">⌖</span><span><strong>مسیریابی دفتر</strong><small>بلوار اصلی فلسطین، کنار دفتر مهندسی ۱۱۷</small></span></a>
-<button class="action" id="save" type="button"><span class="ico">♧</span><span><strong>ذخیره مخاطب</strong><small>افزودن به دفترچه تلفن</small></span></button>
-</div>
+<section class="orbit-section" aria-label="راه‌های ارتباط با املاک رسا">
+  <div class="orbit-heading"><span class="orbit-kicker">RASA INTERACTIVE</span><strong>با یک لمس، همراه رسا باش</strong><small>پنج راه ارتباطی؛ همیشه در حرکت</small></div>
+  <div class="orbit-stage" id="orbitStage">
+    <div class="orbit-track">
+      <a class="orbit-item" style="--i:0" href="tel:09922440413" aria-label="تماس مستقیم"><span class="orbit-card"><span class="orbit-icon">☎</span><strong>تماس</strong><small>ارتباط مستقیم</small></span></a>
+      <a class="orbit-item" style="--i:1" href="https://wa.me/989922440413" target="_blank" rel="noopener" aria-label="واتساپ"><span class="orbit-card"><span class="orbit-icon">◉</span><strong>واتساپ</strong><small>گفت‌وگوی فوری</small></span></a>
+      <a class="orbit-item" style="--i:2" href="https://www.google.com/maps/dir/?api=1&destination=دفتر%20مهندسی%20ساختمان%20شماره%20117%2C%20Yazd%2C%20Felestin%2C%20V922%2B3H9&destination_place_id=ChIJ96t-GAAZpj8R7S-YzAzt97s&travelmode=driving" target="_blank" rel="noopener" aria-label="مسیریابی"><span class="orbit-card"><span class="orbit-icon">⌖</span><strong>مسیریابی</strong><small>مسیر دفتر</small></span></a>
+      <button class="orbit-item" style="--i:3" id="save" type="button" aria-label="ذخیره مخاطب"><span class="orbit-card"><span class="orbit-icon">♧</span><strong>ذخیره مخاطب</strong><small>دفترچه تلفن</small></span></button>
+      <button class="orbit-item" style="--i:4" id="shareOrbit" type="button" aria-label="اشتراک‌گذاری کارت"><span class="orbit-card"><span class="orbit-icon">↗</span><strong>اشتراک‌گذاری</strong><small>ارسال کارت رسا</small></span></button>
+    </div>
+    <div class="orbit-core"><span class="core-symbol">رسا</span><strong>همیشه کنار شما</strong><small>انتخاب کنید</small></div>
+    <div class="orbit-ring ring-one"></div><div class="orbit-ring ring-two"></div>
+  </div>
+  <p class="orbit-hint">برای توقف حرکت، انگشت را روی گزینه‌ها نگه دارید</p>
+</section>
 <section class="section"><h2>درباره املاک رسا</h2><div class="desc">برای انتخابی مطمئن در بازار ملک یزد کنار شما هستیم. از بررسی فایل تا انجام معامله، برای دریافت مشاوره و اطلاع از فایل‌های موجود با ما در ارتباط باشید.</div></section>
 <section class="section"><h2>خدمات تخصصی ما</h2><div class="services"><div class="service"><i>⌂</i>خرید و فروش</div><div class="service"><i>▤</i>رهن و اجاره</div><div class="service"><i>✧</i>مشاوره ملکی</div></div></section>
 <section class="section"><h2>نمونه فضاهای ملکی</h2><div class="property-grid"><div class="property"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=85" alt="خانه مدرن"><div>خانه مدرن<small>برای مشاهده فایل‌های موجود تماس بگیرید</small></div></div><div class="property"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=85" alt="فضای داخلی خانه"><div>ملک مسکونی<small>دریافت اطلاعات از مشاور</small></div></div></div><p class="note">تصاویر این بخش صرفاً نمونه نمایشی هستند و آگهی واقعی محسوب نمی‌شوند.</p></section>
@@ -176,6 +217,6 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
 })();;
 const v=Number(localStorage.getItem('rasa-card-views')||0)+1;localStorage.setItem('rasa-card-views',v);document.getElementById('views').textContent=v.toLocaleString('fa-IR');
 document.getElementById('save').onclick=()=>{const data='BEGIN:VCARD\\nVERSION:3.0\\nFN:املاک رسا\\nORG:املاک رسا\\nTEL;TYPE=CELL:09922440413\\nADR:;;بلوار اصلی فلسطین، کنار ساختمان دفتر مهندسی ۱۱۷;یزد;;;ایران\\nEND:VCARD';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/vcard;charset=utf-8'}));a.download='rasa-melk.vcf';a.click();URL.revokeObjectURL(a.href)};
-document.getElementById('share').onclick=async()=>{try{if(navigator.share)await navigator.share({title:'املاک رسا',text:'کارت هوشمند املاک رسا',url:location.href});else{await navigator.clipboard.writeText(location.href);alert('لینک کارت کپی شد')}}catch(e){}};
+const shareCard=async()=>{try{if(navigator.share)await navigator.share({title:'املاک رسا',text:'کارت هوشمند املاک رسا',url:location.href});else{await navigator.clipboard.writeText(location.href);alert('لینک کارت کپی شد')}}catch(e){}};document.getElementById('share').onclick=shareCard;document.getElementById('shareOrbit').onclick=shareCard;
 document.getElementById('request').onsubmit=e=>{e.preventDefault();const msg='سلام، برای مشاوره ملکی درخواست دارم.\\nنام: '+document.getElementById('name').value+'\\nشماره: '+document.getElementById('phone').value+'\\nموضوع: '+document.getElementById('message').value;location.href='https://wa.me/989922440413?text='+encodeURIComponent(msg)};
 </script></body></html>
