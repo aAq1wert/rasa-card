@@ -217,6 +217,13 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
 @media(max-width:390px){.welcome-panel{padding:25px 18px 20px}.welcome-emblem{width:72px;height:72px}}
 @media(prefers-reduced-motion:reduce){.action,.service,.property,.maplink,.form button,.bottomnav button,.top-tag,.brandicon,.stat,.mapcard,.section,.orbit-card,.orbit-core,.welcome-panel,.welcome-emblem,.welcome-screen:before,.welcome-screen:after,.welcome-particles i{animation:none!important;transition:none!important}}
 
+
+/* RASA original ambient soundtrack control */
+.music-toggle{position:fixed;z-index:30;top:14px;left:14px;display:flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid #e8c47799;border-radius:30px;background:#100b0ded;color:#ffe7b0;font:700 10px Vazirmatn,Tahoma,sans-serif;backdrop-filter:blur(16px);box-shadow:0 7px 22px #0008;cursor:pointer;animation:goldBreath 3.8s ease-in-out infinite}
+.music-toggle .music-dot{width:7px;height:7px;border-radius:50%;background:#a99b84}
+.music-toggle[aria-pressed="true"] .music-dot{background:#9df0c0;box-shadow:0 0 12px #9df0c0}
+@media(max-width:390px){.music-toggle{top:10px;left:10px;padding:8px 10px}}
+
 </style></head>
 <body><div class="welcome-screen" id="welcomeScreen" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
   <div class="welcome-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -231,7 +238,7 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
     <small class="welcome-foot">املاک رسا · یزد، صفائیه</small>
   </div>
 </div><main class="wrap">
-<header class="topbar"><div class="brandmark"><span class="brandicon">✿</span><span>RASA&nbsp; CARD</span></div><div class="top-tag">کارت لوکس املاک</div></header>
+<header class="topbar"><div class="brandmark"><span class="brandicon">✿</span><span>RASA&nbsp; CARD</span></div><div class="top-tag">کارت لوکس املاک</div><button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="روشن یا خاموش کردن موسیقی"><span class="music-dot"></span><span id="musicLabel">♫ موسیقی: خاموش</span></button></header>
 <section class="hero"><div class="cover" role="img" aria-label="نمای خانه مدرن"></div><div class="profile"><div class="logo">رسا</div><h1>املاک رسا</h1><div class="subtitle">همراه مطمئن معاملات ملکی در یزد</div><div class="trust"><span class="pulse"></span> همراه شما در خرید، فروش و اجاره ملک</div>
 <div class="stats"><div class="stat"><b id="views">۱</b><span>بازدید این دستگاه</span></div><div class="stat"><b>۳</b><span>خدمات اصلی</span></div><div class="stat"><b>۲۴/۷</b><span>ارتباط آنلاین</span></div></div></div></section>
 <section class="orbit-section" aria-label="راه‌های ارتباط با املاک رسا">
@@ -305,4 +312,67 @@ document.getElementById('request').onsubmit=e=>{e.preventDefault();const msg='س
 
 // Welcome overlay and color-cycle interaction
 (()=>{const screen=document.getElementById('welcomeScreen');const enter=document.getElementById('welcomeEnter');if(!screen||!enter)return;const close=()=>{screen.classList.add('is-hidden');document.body.style.overflow='';};document.body.style.overflow='hidden';enter.addEventListener('click',close);screen.addEventListener('click',e=>{if(e.target===screen)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!screen.classList.contains('is-hidden'))close()});})();
+
+/* Original Rasa ambient instrumental: soft piano-like plucks + warm string pad.
+   Starts only after a visitor gesture; no copyrighted recording or external audio file. */
+(()=>{
+  const toggle=document.getElementById('musicToggle');
+  const label=document.getElementById('musicLabel');
+  const enter=document.getElementById('welcomeEnter');
+  if(!toggle||!label)return;
+  let ctx=null,master=null,timer=null,step=0,playing=false,nextAt=0;
+  const chords=[
+    {pad:[48,55,60,64],arp:[60,64,67,71,67,64,60,55]},
+    {pad:[45,52,57,60],arp:[57,60,64,69,64,60,57,52]},
+    {pad:[41,48,53,57],arp:[53,57,60,65,60,57,53,48]},
+    {pad:[43,50,55,59],arp:[55,59,62,67,62,59,55,50]}
+  ];
+  const hz=n=>440*Math.pow(2,(n-69)/12);
+  function tone(freq,when,duration,volume,type='sine',detune=0){
+    const osc=ctx.createOscillator(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();
+    osc.type=type;osc.frequency.setValueAtTime(freq,when);osc.detune.setValueAtTime(detune,when);
+    filter.type='lowpass';filter.frequency.setValueAtTime(type==='triangle'?2100:1500,when);
+    gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),when+.035);
+    gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
+    osc.connect(filter);filter.connect(gain);gain.connect(master);
+    osc.start(when);osc.stop(when+duration+.04);
+  }
+  function bar(){
+    const chord=chords[Math.floor(step/8)%chords.length];
+    const now=ctx.currentTime+.04;
+    chord.pad.forEach((n,i)=>tone(hz(n),now,3.75,.012,'sine',i===1?3:0));
+    tone(hz(chord.pad[0]-12),now,3.5,.018,'sine');
+    step++;
+  }
+  function tick(){
+    const now=ctx.currentTime;
+    while(nextAt<now+.22){
+      const chord=chords[Math.floor(step/8)%chords.length];
+      const n=chord.arp[step%8];
+      tone(hz(n+12),nextAt,1.05,.026,'triangle');
+      if(step%4===0)tone(hz(n),nextAt,.75,.012,'sine');
+      if(step%8===0)bar();
+      nextAt+=.56;step++;
+    }
+  }
+  async function start(){
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC){label.textContent='♫ موسیقی پشتیبانی نمی‌شود';return;}
+    if(!ctx){ctx=new AC();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);}
+    await ctx.resume();
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setTargetAtTime(.48,ctx.currentTime,.9);
+    step=0;nextAt=ctx.currentTime+.08;playing=true;tick();timer=setInterval(tick,140);
+    toggle.setAttribute('aria-pressed','true');label.textContent='♫ موسیقی: روشن';
+  }
+  function stop(){
+    playing=false;if(timer){clearInterval(timer);timer=null;}
+    if(master&&ctx){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0,ctx.currentTime,.18);}
+    toggle.setAttribute('aria-pressed','false');label.textContent='♫ موسیقی: خاموش';
+  }
+  toggle.addEventListener('click',()=>playing?stop():start());
+  if(enter)enter.addEventListener('click',()=>{if(!playing)start().catch(()=>{label.textContent='برای پخش دوباره لمس کنید';});});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop();});
+})();
+
 </script></body></html>
