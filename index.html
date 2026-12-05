@@ -146,8 +146,91 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
 @media(max-width:390px){.orbit-stage{height:300px}.orbit-item{transform:rotate(calc(var(--i)*72deg)) translateY(-101px) rotate(calc(var(--i)*-72deg));width:108px;margin-left:-54px}.orbit-ring{width:210px;height:210px}.ring-two{width:255px;height:255px}}
 @media(prefers-reduced-motion:reduce){.orbit-track,.orbit-card,.orbit-core,.orbit-section:before,.orbit-ring{animation:none!important}}
 
+
+/* RASA full-site motion & color identity */
+:root{--rasa-cycle:10s}
+@keyframes rasaTenColors{
+  0%,9.99%{filter:hue-rotate(0deg)}
+  10%,19.99%{filter:hue-rotate(36deg)}
+  20%,29.99%{filter:hue-rotate(72deg)}
+  30%,39.99%{filter:hue-rotate(108deg)}
+  40%,49.99%{filter:hue-rotate(144deg)}
+  50%,59.99%{filter:hue-rotate(180deg)}
+  60%,69.99%{filter:hue-rotate(216deg)}
+  70%,79.99%{filter:hue-rotate(252deg)}
+  80%,89.99%{filter:hue-rotate(288deg)}
+  90%,100%{filter:hue-rotate(324deg)}
+}
+@keyframes rasaFiftyColors{to{filter:hue-rotate(360deg)}}
+@keyframes rasaFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@keyframes rasaShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+/* Each interactive element gets its own gentle motion and one-second color step */
+.action,.service,.property,.maplink,.form button,.bottomnav button,.top-tag,.brandicon,.stat,.mapcard{
+  animation:rasaTenColors 10s steps(10,end) infinite;
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s;
+}
+.action:nth-child(2n),.service:nth-child(2n),.property:nth-child(2n){animation-delay:-2s}
+.action:nth-child(3n),.service:nth-child(3n){animation-delay:-4s}
+.action,.service,.property,.maplink,.form button,.bottomnav button{will-change:transform}
+.action:hover,.action:focus-visible,.service:hover,.property:hover,.maplink:hover,.form button:hover,.bottomnav button:hover{
+  transform:translateY(-5px) scale(1.025);
+  box-shadow:0 14px 32px #0009,0 0 24px #f4d28a44;
+}
+.action:active,.service:active,.property:active,.maplink:active,.form button:active,.bottomnav button:active{transform:scale(.96)}
+.section{animation:rasaTenColors 10s steps(10,end) infinite,rasaFloat 5s ease-in-out infinite;transition:transform .3s,box-shadow .3s,border-color .3s}
+.section:nth-of-type(odd){animation-delay:-1s, -2s}
+.section:nth-of-type(even){animation-delay:-5s, -3s}
+.brandicon{animation:rasaTenColors 10s steps(10,end) infinite, goldBreath 3.8s ease-in-out infinite}
+.orbit-card,.orbit-core{animation:orbitCounter 25s linear infinite,rasaTenColors 10s steps(10,end) infinite}
+.orbit-track{animation:orbitSpin 25s linear infinite}
+.orbit-section{border-color:#e6b95a88;box-shadow:0 20px 55px #0009,inset 0 1px #fff3,0 0 30px #57dfff24}
+.orbit-kicker{animation:rasaTenColors 10s steps(10,end) infinite}
+.form input,.form textarea{transition:transform .25s,border-color .25s,box-shadow .25s}
+.form input:focus,.form textarea:focus{transform:translateY(-2px) scale(1.01)}
+/* Welcome screen: 50 distinct color states, exactly one transition per second */
+.welcome-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 35%,#183a5b 0%,#090c19 54%,#030408 100%);overflow:hidden;transition:opacity .55s,visibility .55s}
+.welcome-screen.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.welcome-screen:before,.welcome-screen:after{content:"";position:absolute;width:75vw;height:75vw;max-width:620px;max-height:620px;border-radius:50%;border:1px solid #8cecff55;box-shadow:0 0 80px #45cfff22,inset 0 0 80px #45cfff18;animation:welcomeOrbit 18s linear infinite;pointer-events:none}
+.welcome-screen:after{width:95vw;height:95vw;animation-duration:27s;animation-direction:reverse;border-style:dashed;opacity:.5}
+@keyframes welcomeOrbit{to{transform:rotate(360deg)}}
+.welcome-particles{position:absolute;inset:0;pointer-events:none}
+.welcome-particles i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 18px 5px #8cecff;animation:particleRise 7s linear infinite;left:12%;bottom:-10%}
+.welcome-particles i:nth-child(2){left:28%;animation-delay:-2s;animation-duration:9s}
+.welcome-particles i:nth-child(3){left:47%;animation-delay:-4s}
+.welcome-particles i:nth-child(4){left:66%;animation-delay:-1s;animation-duration:8s}
+.welcome-particles i:nth-child(5){left:82%;animation-delay:-3s}
+.welcome-particles i:nth-child(6){left:93%;animation-delay:-5s;animation-duration:10s}
+@keyframes particleRise{to{transform:translateY(-115vh) scale(.2);opacity:0}}
+.welcome-panel{position:relative;z-index:2;width:min(100%,430px);padding:30px 23px 24px;text-align:center;border:1px solid #b5edff88;border-radius:30px;background:linear-gradient(145deg,#102a42eF,#111329f2 58%,#241333ed);backdrop-filter:blur(20px);box-shadow:0 30px 100px #000b,inset 0 1px #fff7,0 0 55px #4ccfff33;animation:welcomePop .85s cubic-bezier(.2,.9,.2,1) both,rasaFiftyColors 50s steps(50,end) infinite}
+@keyframes welcomePop{from{opacity:0;transform:translateY(25px) scale(.88)}to{opacity:1;transform:translateY(0) scale(1)}}
+.welcome-kicker{font-size:9px;letter-spacing:4px;color:#a8eaff;font-weight:900}
+.welcome-emblem{width:82px;height:82px;margin:17px auto 13px;border-radius:26px;display:grid;place-items:center;font-size:30px;font-weight:900;color:#fff;background:linear-gradient(145deg,#69dfff,#4167b5 58%,#a65bd0);box-shadow:0 12px 35px #0008,0 0 35px #6ddfff66;transform:rotate(-5deg);animation:emblemFloat 3s ease-in-out infinite}
+@keyframes emblemFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-7px) rotate(4deg)}}
+.welcome-overline{font-size:11px;color:#c5e8f8;margin:0 0 6px}
+.welcome-panel h2{font-size:clamp(22px,6vw,29px);margin:0;color:#fff;background:linear-gradient(90deg,#fff,#a9edff,#f7d8ff,#fff);background-size:220% auto;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:rasaShimmer 5s linear infinite}
+.welcome-copy{font-size:12px;line-height:2.1;color:#d4e5f1;margin:13px 0}
+.welcome-promo{padding:10px 8px;border:1px solid #b6eaff66;border-radius:14px;color:#f8e6ae;background:#ffffff0b;font-size:11px;line-height:1.9}
+.welcome-enter{width:100%;margin-top:17px;padding:14px 16px;border:1px solid #ffffff99;border-radius:15px;background:linear-gradient(110deg,#b6f1ff,#6f9fe0,#c9a7f5);color:#10172b;font-weight:900;font-size:13px;box-shadow:0 9px 28px #58cfff44;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.welcome-enter span{display:inline-block;margin-right:8px;transition:transform .25s}
+.welcome-enter:hover{transform:translateY(-3px);box-shadow:0 13px 35px #58cfff66}.welcome-enter:hover span{transform:translateX(-5px)}
+.welcome-foot{display:block;margin-top:14px;color:#9ebbd0;font-size:9px}
+@media(max-width:390px){.welcome-panel{padding:25px 18px 20px}.welcome-emblem{width:72px;height:72px}}
+@media(prefers-reduced-motion:reduce){.action,.service,.property,.maplink,.form button,.bottomnav button,.top-tag,.brandicon,.stat,.mapcard,.section,.orbit-card,.orbit-core,.welcome-panel,.welcome-emblem,.welcome-screen:before,.welcome-screen:after,.welcome-particles i{animation:none!important;transition:none!important}}
+
 </style></head>
-<body><main class="wrap">
+<body><div class="welcome-screen" id="welcomeScreen" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+  <div class="welcome-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="welcome-panel">
+    <span class="welcome-kicker">WELCOME TO RASA</span>
+    <div class="welcome-emblem">رسا</div>
+    <p class="welcome-overline">به دنیای انتخاب‌های هوشمند خوش آمدید</p>
+    <h2 id="welcomeTitle">خانه‌ای برای رویاهای شما</h2>
+    <p class="welcome-copy">برای خرید، فروش و اجاره ملک در یزد، املاک رسا همراه مطمئن شماست؛ از اولین مشاوره تا انتخابی آسوده.</p>
+    <div class="welcome-promo">✨ فرصت‌های تازه ملکی را با ما کشف کنید ✨</div>
+    <button class="welcome-enter" id="welcomeEnter" type="button">ورود به کارت رسا <span>←</span></button>
+    <small class="welcome-foot">املاک رسا · یزد، صفائیه</small>
+  </div>
+</div><main class="wrap">
 <header class="topbar"><div class="brandmark"><span class="brandicon">✿</span><span>RASA&nbsp; CARD</span></div><div class="top-tag">کارت لوکس املاک</div></header>
 <section class="hero"><div class="cover" role="img" aria-label="نمای خانه مدرن"></div><div class="profile"><div class="logo">رسا</div><h1>املاک رسا</h1><div class="subtitle">همراه مطمئن معاملات ملکی در یزد</div><div class="trust"><span class="pulse"></span> همراه شما در خرید، فروش و اجاره ملک</div>
 <div class="stats"><div class="stat"><b id="views">۱</b><span>بازدید این دستگاه</span></div><div class="stat"><b>۳</b><span>خدمات اصلی</span></div><div class="stat"><b>۲۴/۷</b><span>ارتباط آنلاین</span></div></div></div></section>
@@ -219,4 +302,7 @@ const v=Number(localStorage.getItem('rasa-card-views')||0)+1;localStorage.setIte
 document.getElementById('save').onclick=()=>{const data='BEGIN:VCARD\\nVERSION:3.0\\nFN:املاک رسا\\nORG:املاک رسا\\nTEL;TYPE=CELL:09922440413\\nADR:;;بلوار اصلی فلسطین، کنار ساختمان دفتر مهندسی ۱۱۷;یزد;;;ایران\\nEND:VCARD';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/vcard;charset=utf-8'}));a.download='rasa-melk.vcf';a.click();URL.revokeObjectURL(a.href)};
 const shareCard=async()=>{try{if(navigator.share)await navigator.share({title:'املاک رسا',text:'کارت هوشمند املاک رسا',url:location.href});else{await navigator.clipboard.writeText(location.href);alert('لینک کارت کپی شد')}}catch(e){}};document.getElementById('share').onclick=shareCard;document.getElementById('shareOrbit').onclick=shareCard;
 document.getElementById('request').onsubmit=e=>{e.preventDefault();const msg='سلام، برای مشاوره ملکی درخواست دارم.\\nنام: '+document.getElementById('name').value+'\\nشماره: '+document.getElementById('phone').value+'\\nموضوع: '+document.getElementById('message').value;location.href='https://wa.me/989922440413?text='+encodeURIComponent(msg)};
+
+// Welcome overlay and color-cycle interaction
+(()=>{const screen=document.getElementById('welcomeScreen');const enter=document.getElementById('welcomeEnter');if(!screen||!enter)return;const close=()=>{screen.classList.add('is-hidden');document.body.style.overflow='';};document.body.style.overflow='hidden';enter.addEventListener('click',close);screen.addEventListener('click',e=>{if(e.target===screen)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!screen.classList.contains('is-hidden'))close()});})();
 </script></body></html>
