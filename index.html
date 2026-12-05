@@ -374,6 +374,8 @@ document.getElementById('request').onsubmit=e=>{e.preventDefault();const msg='س
       if(!ctx){ctx=new AudioCtx();master=ctx.createGain();master.gain.value=.72;master.connect(ctx.destination);}
       if(ctx.state==='suspended')await ctx.resume();
       if(playing)return;
+      master.gain.cancelScheduledValues(ctx.currentTime);
+      master.gain.setTargetAtTime(.72,ctx.currentTime,.03);
       playing=true; step=0; nextTime=ctx.currentTime+.05; tick(); timer=setInterval(tick,25);
       toggle.setAttribute('aria-pressed','true');
       label.textContent='♫ موسیقی شاد رسا: روشن';
