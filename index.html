@@ -67,6 +67,17 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
 
 
 /* PREMIUM 3D INTERACTION LAYER */
+
+.hero{transform-style:preserve-3d;will-change:transform;transition:transform .16s ease-out,box-shadow .25s ease}
+.hero:after{background:radial-gradient(circle at var(--shine-x,50%) var(--shine-y,35%),#fff4d52b,transparent 36%),linear-gradient(125deg,transparent 25%,#ffe8b51c 48%,transparent 68%)}
+.hero .cover{transform:translateZ(28px)}
+.hero .profile{transform-style:preserve-3d}
+.hero .logo{transform:translateZ(65px) rotate(-4deg)}
+.hero .profile h1{transform:translateZ(48px)}
+.hero .subtitle,.hero .trust{transform:translateZ(35px)}
+.hero .stats{transform:translateZ(25px)}
+@media(hover:none){.hero{transition:transform .12s ease-out,box-shadow .2s ease}.hero .logo{transform:translateZ(65px) rotate(-4deg)}}
+
 .hero{transform-style:preserve-3d;will-change:transform;transition:transform .22s ease-out,box-shadow .35s,border-color .35s;box-shadow:0 34px 90px #000d,0 0 0 1px #e8c47722,0 0 42px #c28a2d18;isolation:isolate}
 .hero:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 15%,#fff5d012 32%,transparent 48%),linear-gradient(180deg,#fff5d00b,transparent 28%);mix-blend-mode:screen}
 .hero .cover{transform:translateZ(18px);transform-style:preserve-3d}
@@ -114,6 +125,37 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
 <footer class="foot">طراحی‌شده با <b>رسا کارت</b> ✦</footer></main>
 <nav class="bottomnav" aria-label="دسترسی سریع"><button onclick="window.scrollTo({top:0,behavior:'smooth'})"><b>⌂</b>خانه</button><button onclick="document.querySelector('.property-grid').scrollIntoView({behavior:'smooth',block:'center'})"><b>▦</b>فایل‌ها</button><button onclick="document.querySelector('#consult').scrollIntoView({behavior:'smooth',block:'center'})"><b>✉</b>مشاوره</button><button id="share"><b>↗</b>اشتراک</button></nav>
 <script>
+
+/* Touch + pointer 3D tilt: works on phones without device-orientation permission */
+(() => {
+  const card = document.querySelector('.hero');
+  if (!card) return;
+  let frame = 0;
+  const reset = () => {
+    if (frame) cancelAnimationFrame(frame);
+    card.style.setProperty('--tilt-x', '0deg');
+    card.style.setProperty('--tilt-y', '0deg');
+    card.style.transform = 'perspective(1050px) rotateX(0deg) rotateY(0deg) translateY(0)';
+  };
+  const move = (ev) => {
+    const rect = card.getBoundingClientRect();
+    const px = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
+    const py = Math.max(0, Math.min(1, (ev.clientY - rect.top) / rect.height));
+    const ry = (px - .5) * 17;
+    const rx = (.5 - py) * 13;
+    if (frame) cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      card.style.transform = 'perspective(1050px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-2px)';
+      card.style.boxShadow = '0 38px 95px #000e, 0 0 0 1px #ffe4a0, 0 0 55px #c28a2d44';
+      card.style.setProperty('--shine-x', (px * 100) + '%');
+      card.style.setProperty('--shine-y', (py * 100) + '%');
+    });
+  };
+  card.addEventListener('pointermove', move, {passive:true});
+  card.addEventListener('pointerleave', reset, {passive:true});
+  card.addEventListener('pointerup', (ev) => { if (ev.pointerType === 'touch') setTimeout(reset, 650); }, {passive:true});
+  card.addEventListener('pointercancel', reset, {passive:true});
+})();
 const v=Number(localStorage.getItem('rasa-card-views')||0)+1;localStorage.setItem('rasa-card-views',v);document.getElementById('views').textContent=v.toLocaleString('fa-IR');
 document.getElementById('save').onclick=()=>{const data='BEGIN:VCARD\\nVERSION:3.0\\nFN:املاک رسا\\nORG:املاک رسا\\nTEL;TYPE=CELL:09922440413\\nADR:;;بلوار اصلی فلسطین، کنار ساختمان دفتر مهندسی ۱۱۷;یزد;;;ایران\\nEND:VCARD';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/vcard;charset=utf-8'}));a.download='rasa-melk.vcf';a.click();URL.revokeObjectURL(a.href)};
 document.getElementById('share').onclick=async()=>{try{if(navigator.share)await navigator.share({title:'املاک رسا',text:'کارت هوشمند املاک رسا',url:location.href});else{await navigator.clipboard.writeText(location.href);alert('لینک کارت کپی شد')}}catch(e){}};
