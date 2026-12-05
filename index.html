@@ -15,19 +15,19 @@
 <div class="actions">
 <a class="action" href="tel:09922440413">☎ تماس مستقیم<span>۰۹۹۲۲۴۴۰۴۱۳</span></a>
 <a class="action dark" href="https://wa.me/989922440413" target="_blank" rel="noopener">◉ واتساپ<span>ارسال پیام</span></a>
-<a class="action dark" href="https://www.google.com/maps/search/?api=1&query=املاک+رسا+یزد+بلوار+فلسطین+جنب+کوچه+۱۳" target="_blank" rel="noopener">⌖ مسیریابی<span>بلوار فلسطین، جنب کوچه ۱۳</span></a>
+<a class="action dark" href="https://www.google.com/maps/search/?api=1&query=املاک+رسا+یزد+بلوار+فلسطین+کنار+ساختمان+۱۱۷" target="_blank" rel="noopener">⌖ مسیریابی<span>بلوار فلسطین، کنار ساختمان ۱۱۷</span></a>
 <button class="action dark" id="save">♧ ذخیره مخاطب<span>افزودن به دفترچه تلفن</span></button>
 </div>
 <section class="section"><h2>درباره املاک رسا</h2><div class="address">همراه شما در مسیر خرید، فروش و اجاره ملک در شهر یزد. برای دریافت مشاوره و اطلاع از فایل‌های موجود با ما در ارتباط باشید.</div></section>
 <section class="section"><h2>خدمات ما</h2><div class="services"><div class="service"><i>⌂</i>خرید و فروش</div><div class="service"><i>▣</i>رهن و اجاره</div><div class="service"><i>✧</i>مشاوره ملکی</div></div></section>
 <section class="section"><h2>نمونه فایل‌های ملکی</h2><div class="grid"><div class="property"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80" alt="خانه مدرن"><div>خانه مدرن<small>برای مشاهده فایل‌های موجود تماس بگیرید</small></div></div><div class="property"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=80" alt="نمای داخلی"><div>ملک مسکونی<small>دریافت اطلاعات از مشاور</small></div></div></div><p style="font-size:10px;color:#888">تصاویر این بخش نمونه نمایشی هستند و آگهی واقعی محسوب نمی‌شوند.</p></section>
 <section class="section"><h2>درخواست مشاوره</h2><form class="form" id="request"><input id="name" placeholder="نام شما" required><input id="phone" placeholder="شماره تماس" inputmode="tel" required><textarea id="message" rows="3" placeholder="موضوع درخواست؛ خرید، فروش یا اجاره"></textarea><button type="submit">ارسال درخواست در واتساپ</button></form></section>
-<section class="section"><h2>نشانی دفتر</h2><div class="address">یزد، بلوار فلسطین، جنب کوچه ۱۳، املاک رسا<br>تلفن: ۰۹۹۲۲۴۴۰۴۱۳</div></section>
+<section class="section"><h2>نشانی دفتر</h2><div class="address">یزد، بلوار فلسطین، کنار ساختمان ۱۱۷، املاک رسا<br>تلفن: ۰۹۹۲۲۴۴۰۴۱۳</div></section>
 <div class="foot">ساخته‌شده با رسا کارت ✦</div></main>
 <nav class="float"><button onclick="scrollTo({top:0,behavior:'smooth'})"><b>⌂</b>خانه</button><button onclick="document.querySelector('.grid').scrollIntoView({behavior:'smooth'})"><b>▦</b>فایل‌ها</button><button onclick="document.querySelector('#request').scrollIntoView({behavior:'smooth'})"><b>✉</b>مشاوره</button><button id="share"><b>↗</b>اشتراک</button></nav>
 <script>
 const v=Number(localStorage.getItem('rasa-card-views')||0)+1;localStorage.setItem('rasa-card-views',v);document.getElementById('views').textContent=v.toLocaleString('fa-IR');
-document.getElementById('save').onclick=()=>{const data='BEGIN:VCARD\nVERSION:3.0\nFN:املاک رسا\nORG:املاک رسا\nTEL;TYPE=CELL:09922440413\nADR:;;بلوار فلسطین جنب کوچه ۱۳;یزد;;;ایران\nEND:VCARD';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/vcard;charset=utf-8'}));a.download='rasa-melk.vcf';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('save').onclick=()=>{const data='BEGIN:VCARD\nVERSION:3.0\nFN:املاک رسا\nORG:املاک رسا\nTEL;TYPE=CELL:09922440413\nADR:;;بلوار فلسطین کنار ساختمان ۱۱۷;یزد;;;ایران\nEND:VCARD';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/vcard;charset=utf-8'}));a.download='rasa-melk.vcf';a.click();URL.revokeObjectURL(a.href)};
 document.getElementById('share').onclick=async()=>{try{if(navigator.share)await navigator.share({title:'املاک رسا',text:'کارت دیجیتال املاک رسا',url:location.href});else{await navigator.clipboard.writeText(location.href);alert('لینک کارت کپی شد')}}catch(e){}};
 document.getElementById('request').onsubmit=e=>{e.preventDefault();const msg='سلام، برای مشاوره ملکی درخواست دارم.%0Aنام: '+encodeURIComponent(document.getElementById('name').value)+'%0Aشماره: '+encodeURIComponent(document.getElementById('phone').value)+'%0Aموضوع: '+encodeURIComponent(document.getElementById('message').value);location.href='https://wa.me/989922440413?text='+msg};
 </script></body></html>
