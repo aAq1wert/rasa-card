@@ -65,6 +65,36 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
 @media(min-width:700px){.cover{height:280px}}
 @media(max-width:380px){.cover{height:190px}}
 
+
+/* PREMIUM 3D INTERACTION LAYER */
+.hero{transform-style:preserve-3d;will-change:transform;transition:transform .22s ease-out,box-shadow .35s,border-color .35s;box-shadow:0 34px 90px #000d,0 0 0 1px #e8c47722,0 0 42px #c28a2d18;isolation:isolate}
+.hero:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 15%,#fff5d012 32%,transparent 48%),linear-gradient(180deg,#fff5d00b,transparent 28%);mix-blend-mode:screen}
+.hero .cover{transform:translateZ(18px);transform-style:preserve-3d}
+.hero .logo{transform:translateZ(42px) rotate(-4deg);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.hero:hover .logo{transform:translateZ(58px) rotate(0deg) scale(1.045);box-shadow:0 0 0 1px #ffe2a0,0 18px 42px #000b,0 0 58px #e6b95a88}
+.profile h1,.profile .subtitle,.profile .trust,.profile .stats{transform:translateZ(26px)}
+.action,.section{position:relative;transform-style:preserve-3d;transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s,border-color .32s;box-shadow:0 13px 28px #0007,inset 0 1px #fff1}
+.action:before,.section:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,#fff2d00c,transparent 42%);opacity:.75}
+.action:hover,.action:focus-visible{transform:translateY(-5px) perspective(700px) rotateX(3deg);box-shadow:0 20px 34px #0009,0 0 26px #d6ad5b2c,inset 0 1px #fff3}
+.section:hover{transform:translateY(-3px);box-shadow:0 22px 48px #0009,0 0 24px #d6ad5b18,inset 0 1px #fff2}
+.action .ico{box-shadow:inset 0 1px #fff3,0 6px 12px #0005;transform:translateZ(14px)}
+.stat{box-shadow:inset 0 1px #fff2,0 8px 18px #0005;transition:transform .3s,box-shadow .3s}
+.stat:hover{transform:translateY(-4px) translateZ(12px);box-shadow:0 12px 24px #0008,0 0 18px #d6ad5b22}
+.service{box-shadow:inset 0 1px #fff2,0 9px 18px #0006;transition:transform .3s,box-shadow .3s}
+.service:hover{transform:translateY(-6px) rotateX(4deg);box-shadow:0 18px 28px #0009,0 0 18px #d6ad5b22}
+.service i{box-shadow:inset 0 1px #fff3,0 6px 13px #0005}
+.property{box-shadow:0 10px 24px #0007;transition:transform .3s,box-shadow .3s}
+.property:hover{transform:translateY(-5px) perspective(600px) rotateX(2deg);box-shadow:0 20px 35px #0009}
+.maplink,.form button{box-shadow:0 7px 18px #0006,inset 0 1px #fff7;transition:transform .25s,filter .25s}
+.maplink:hover,.form button:hover{transform:translateY(-3px);filter:brightness(1.08)}
+.topbar{animation:fadeDown .7s both}
+.brandicon{animation:goldBreath 4s ease-in-out infinite}
+.hero:focus-within{box-shadow:0 34px 90px #000d,0 0 0 1px #ffe4a0,0 0 48px #c28a2d2b}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes goldBreath{0%,100%{box-shadow:0 0 18px #e6b95a44}50%{box-shadow:0 0 34px #e6b95a99,0 0 58px #e6b95a22}}
+@media(max-width:600px){.hero{transition:transform .18s ease-out}.hero:hover .logo{transform:translateZ(42px) rotate(0) scale(1.025)}.section:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.hero,.action,.section,.stat,.service,.property,.brandicon{transition:none!important;animation:none!important;transform:none!important}}
+
 </style></head>
 <body><main class="wrap">
 <header class="topbar"><div class="brandmark"><span class="brandicon">✿</span><span>RASA&nbsp; CARD</span></div><div class="top-tag">کارت لوکس املاک</div></header>
